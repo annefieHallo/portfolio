@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+
+<html class="h-full scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Annefie Tuinstra — Creative Technologist</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="styles.css"/>
+<script src="script.js" defer></script>
+</head>
+<body class="min-h-full flex flex-col bg-white text-[#111111] antialiased selection:bg-[#0E7A4A] selection:text-white relative">
+<!-- Progress bar -->
+<aside class="fixed right-3 md:right-6 top-20 bottom-10 z-40 hidden lg:flex flex-col items-center justify-between pointer-events-none w-8 select-none">
+<div class="font-mono text-[9px] text-[#0E7A4A] font-bold tracking-widest uppercase [writing-mode:vertical-rl] rotate-180 mb-2">
+    CONTENT // PROGRESSION <span id="depth-indicator">00%</span>
+</div>
+<div class="flex-1 w-6 relative overflow-hidden flex items-center justify-center">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 24 600">
+<!-- Background faint squiggly guide -->
+<path d="M 12 0 Q 2 50 12 100 T 12 200 T 12 300 T 12 400 T 12 500 T 12 600" fill="none" stroke="#D9DADC" stroke-dasharray="2 3" stroke-width="1.5"></path>
+<!-- Active drawn squiggly thread in vibrant emerald green -->
+<path d="M 12 0 Q 2 50 12 100 T 12 200 T 12 300 T 12 400 T 12 500 T 12 600" fill="none" id="side-rail-wave" stroke="#0E7A4A" stroke-width="2.5"></path>
+</svg>
+</div>
+<div class="font-mono text-[8px] text-[#5F5E5E] tracking-tighter uppercase mt-2">
+    47.37°N
+  </div>
+</aside>
+<!-- CUSTOM INTERACTIVE MOUSE CURSOR -->
+<div class="custom-cursor w-2 h-2 bg-[#0E7A4A] hidden md:block" id="cursor-center"></div>
+<div class="custom-cursor w-8 h-8 border border-[#0E7A4A]/50 hidden md:block" id="cursor-ring"></div>
+<!-- FIXED TOP BAR -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-black/10">
+<!-- Top squiggly animated scroll indicator bar in vivid green -->
+<div class="w-full h-2 bg-transparent relative overflow-hidden flex items-center">
+<div class="h-[2.5px] bg-[#0E7A4A] w-0 transition-all duration-75 absolute left-0 top-1/2 -translate-y-1/2 z-10" id="scroll-progress-bar"></div>
+<!-- Interactive squiggly wave top accent overlay -->
+<!-- <svg class="w-full h-2 text-[#0E7A4A]/30 absolute top-0 left-0" fill="none" preserveaspectratio="none" viewbox="0 0 1200 8">
+<path d="M0,4 Q30,0 60,4 T120,4 T180,4 T240,4 T300,4 T360,4 T420,4 T480,4 T540,4 T600,4 T660,4 T720,4 T780,4 T840,4 T900,4 T960,4 T1020,4 T1080,4 T1140,4 T1200,4" stroke="currentColor" stroke-width="1.2"></path>
+</svg> -->
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+<!-- Left brand identity -->
+<div class="flex items-center gap-4">
+<a class="font-mono text-sm md:text-base font-bold tracking-tight uppercase text-[#111111] hover:text-[#0E7A4A] transition-colors" href="#">
+        ANNEFIE TUINSTRA
+      </a>
+<span class="hidden sm:inline-block font-mono text-[11px] text-[#5F5E5E] tracking-wider">
+        // CREATIVE TECHNOLOGIST
+      </span>
+</div>
+<!-- Center live dual-timezone ticker & scroll monitor -->
+<div class="hidden lg:flex items-center gap-2 border border-[#0E7A4A]/25 px-3 py-1 bg-[#E8F5EE] font-mono text-[11px] text-[#064E3B]">
+<span class="inline-block w-2 h-2 bg-[#10B981] animate-ping"></span>
+<span class="font-bold tracking-wider" id="live-dual-ticker">■ AMSTERDAM 14:42 //</span>
+<!-- <span class="text-[#0E7A4A] ml-2 pl-2 border-l border-[#0E7A4A]/30 font-semibold" id="header-scroll-pct">AXIS: 000%</span> -->
+</div>
+<!-- Right Navigation Links & Action Button -->
+<nav class="flex items-center gap-4 sm:gap-6 font-mono text-xs">
+<a class="hover:text-[#0E7A4A] transition-colors font-bold text-[#111111] hidden md:inline-block" href="#selected-works">WORKS [09]</a>
+<a class="text-[#5F5E5E] hover:text-[#0E7A4A] transition-colors hidden md:inline-block" href="#bio-index">INDEX</a>
+<a class="text-[#5F5E5E] hover:text-[#0E7A4A] transition-colors hidden lg:inline-block" href="#manifesto">MY APPROACH</a>
+<!-- <span class="hidden xl:inline-block px-2.5 py-1 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 text-[10px] tracking-widest font-bold uppercase">
+        Q3/Q4 AVAILABILITY
+      </span> -->
+<a class="px-4 py-2 bg-[#0E7A4A] text-white hover:bg-[#064E3B] font-mono text-xs tracking-wider uppercase border border-[#0E7A4A] transition-colors shadow-sm" href="#contact">
+        CONTACT ME [→]
+      </a>
+</nav>
+</div>
+</header>
+<!-- MAIN WRAPPER -->
+<main class="flex-1 w-full pt-20">
+<div class="max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-20 space-y-28 md:space-y-36">
+<!-- HERO / INTRO SECTION -->
+<section class="space-y-12 md:space-y-16 pt-6 relative" id="hero-section">
+<!-- Top Editorial Meta Line -->
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-black/15 pb-4 font-mono text-xs text-[#5F5E5E] scroll-reveal">
+<span class="px-2.5 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] font-bold border border-[#0E7A4A]/40">
+        PORTFOLIO // 2026
+      </span>
+<span>GEODATA: 52.168° N, 4.473° E</span>
+<!-- <span class="hidden sm:inline">AUTONOMOUS ATELIER RESIDENCY</span> -->
+</div>
+<!-- Huge Typographic Title with Interactive Squiggly Underscore -->
+<div class="relative scroll-reveal delay-100">
+<h1 class="font-mono text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] leading-[1.08] max-w-5xl uppercase">
+        PORTFOLIO &amp; PROJECTS
+      </h1>
+<!-- Animated squiggly underline that draws on view (vibrant green) -->
+<div class="pt-3 max-w-4xl overflow-visible">
+<svg class="w-full h-7 overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 900 24">
+<path class="squiggle-path stroke-[#0E7A4A] animate-wave-subtle" d="M 0 12 Q 37.5 0, 75 12 T 150 12 T 225 12 T 300 12 T 375 12 T 450 12 T 525 12 T 600 12 T 675 12 T 750 12 T 825 12 T 900 12" data-dash="1600" stroke-linecap="square" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<!-- Split Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pt-4">
+<!-- Left Column: Editorial Portrait with Parallax -->
+<div class="lg:col-span-5 space-y-3 scroll-reveal delay-200">
+<div class="border border-black/15 bg-[#FBFBFA] p-2 parallax-container">
+<img alt="Annefie" class="parallax-img w-full max-w-md h-[460px] object-cover border border-black/15 shadow-none" src="fie1.jpg"/>
+</div>
+<div class="flex items-center justify-between font-mono text-[11px] text-[#5F5E5E] pt-1">
+<span>[FIG. 01 — KYUSHU, JAPAN 2025]</span>
+<!-- <span class="text-[#0E7A4A] font-bold">INSERT EVENT</span> -->
+</div>
+</div>
+<!-- Right Column: Bio Paragraphs & Sharp Data Matrix with Count Animations -->
+<div class="lg:col-span-7 flex flex-col justify-between h-full space-y-10" id="bio-index">
+<div class="space-y-6 text-base md:text-lg leading-relaxed text-[#333333] font-typewriter scroll-reveal delay-300">
+<p class="border-l-2 border-[#0E7A4A] pl-5">
+            Hi there! I'm Annefie, a creative technologist with many interests.
+          </p>
+<p class="text-sm md:text-base text-[#5F5E5E] leading-relaxed">
+I enjoy exploring the space where technology, design, and human experience meet. My interests range from UX and interactive experiences to VR, creative coding, and digital art. I like learning by making, experimenting with new technologies, and turning ideas into playful and meaningful experiences!          </p>
+<p class="text-sm md:text-base text-[#5F5E5E] leading-relaxed">Below is a list of recent projects I worked on. I am always open for new ideas and </p>
+</div>
+<!-- Sharp Data Matrix with dynamic number-tick scroll animators -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 border-t border-black/10 font-mono text-xs scroll-reveal delay-400">
+<div class="p-4 bg-[#FBFBFA] border border-black/10 hover:border-[#0E7A4A] transition-colors group">
+<span class="text-[#5F5E5E] block text-[10px] tracking-wider mb-1">[MAIN INTERESTS]</span>
+<p class="font-bold text-[#111111]">
+            VR/AR/XR, HUMAN-CENTERED DESIGN, UX/UI DESIGN
+            </p>
+</div>
+<div class="p-4 bg-[#FBFBFA] border border-black/10 hover:border-[#0E7A4A] transition-colors group">
+<span class="text-[#5F5E5E] block text-[10px] tracking-wider mb-1">[BACKGROUND]</span>
+<p class="font-bold text-[#111111]">
+ BSC CREATIVE TECHNOLOGY + PRE-M IDE // MSC MEDIA TECHNOLOGY
+            </p>
+</div>
+<div class="p-4 bg-[#FBFBFA] border border-black/10 hover:border-[#0E7A4A] transition-colors group">
+<span class="text-[#5F5E5E] block text-[10px] tracking-wider mb-1">[LANGUAGES]</span>
+<p class="font-bold text-[#111111]">NED, ENG, JAP, FRE</p>
+</div>
+<div class="p-4 bg-[#FBFBFA] border border-black/10 hover:border-[#0E7A4A] transition-colors group">
+<span class="text-[#5F5E5E] block text-[10px] tracking-wider mb-1">[LOCATION]</span>
+<p class="font-bold text-[#111111]">LEIDEN, THE NETHERLANDS</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Transition Squiggly Line between Hero and Works -->
+<!-- <div class="w-full py-6 overflow-hidden flex items-center justify-center opacity-85">
+<svg class="w-full h-8 max-w-6xl" fill="none" preserveaspectratio="none" viewbox="0 0 1000 24">
+<path class="squiggle-path stroke-[#0E7A4A]" d="M0,12 C80,-2 120,26 200,12 C280,-2 320,26 400,12 C480,-2 520,26 600,12 C680,-2 720,26 800,12 C880,-2 920,26 1000,12" data-dash="1800" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div> -->
+</section>
+<!-- SELECTED WORKS SECTION -->
+<section class="space-y-10 border-t border-black/15 pt-16 relative" id="selected-works">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between border-b border-black/10 pb-6 gap-4 scroll-reveal">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold tracking-wider block mb-2">CATALOGUE ARCHIVE // INDEX 01–06</span>
+<div class="relative inline-block">
+<h2 class="font-mono text-3xl md:text-5xl font-bold tracking-tight text-[#111111] uppercase">Selected Works</h2>
+<!-- Squiggly underline beneath Selected Works in bright green -->
+<svg class="w-full h-4 mt-2 overflow-visible" fill="none" viewbox="0 0 400 16">
+<path class="squiggle-path stroke-[#0E7A4A]" d="M 0 8 Q 25 0, 50 8 T 100 8 T 150 8 T 200 8 T 250 8 T 300 8 T 350 8 T 400 8" data-dash="800" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<div class="font-mono text-xs text-[#5F5E5E] flex items-center gap-2">
+<span class="w-2.5 h-2.5 bg-[#10B981] animate-ping inline-block"></span>
+<span class="text-[#0E7A4A] font-bold" id="studies-counter">SHOWING [9/9] STUDIES</span>
+<span class="text-black/30 hidden sm:inline">|</span>
+<span class="hidden sm:inline">Click any project to inspect technical case study [↗]</span>
+</div>
+</div>
+<!-- ================= SCRAMBLED TAG CLOUD FILTER ================= -->
+<div class="scroll-reveal delay-100 bg-[#FBFBFA] border border-black/10 p-5 md:p-6 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3">
+<div class="flex items-center gap-2 font-mono text-[11px] font-bold text-[#064E3B] tracking-wider uppercase">
+<span class="inline-block w-2 h-2 bg-[#0E7A4A]"></span>
+      FILTER MATRIX // SELECT TAXONOMY TAG
+    </div>
+<span class="font-mono text-[10px] text-[#5F5E5E] tracking-tight">[ORGANIC CLUSTER · ZERO RADIUS]</span>
+</div>
+<!-- Scrambled Artsy Tag Cluster Container -->
+<div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 justify-start overflow-visible py-2" id="tag-cloud-container">
+<!-- ALL [03] (Active default) -->
+<button class="tag-filter-btn active-tag transform rotate-[-1deg] -translate-y-0.5 px-3.5 py-1.5 font-mono text-xs tracking-wider uppercase border border-[#0E7A4A] bg-[#0E7A4A] text-white font-bold transition-all select-none hover:shadow-sm" data-filter="all" onclick="filterProjects('all', this)" type="button">
+      ALL [03]
+    </button>
+<!-- UX/UI DESIGN -->
+<button class="tag-filter-btn transform rotate-[1.5deg] translate-y-1 px-3 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="ux-ui-design" onclick="filterProjects('ux-ui-design', this)" type="button">
+      UX/UI DESIGN
+    </button>
+<!-- RESEARCH -->
+<button class="tag-filter-btn transform rotate-[-2deg] -translate-y-1.5 px-3.5 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="research" onclick="filterProjects('research', this)" type="button">
+      RESEARCH
+    </button>
+<!-- 3D MODELING-->
+<button class="tag-filter-btn transform rotate-[1deg] translate-y-0.5 px-3 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="3d-modeling" onclick="filterProjects('3d-modeling', this)" type="button">
+      3D MODELING
+    </button>
+<!-- ANIMATION -->
+<button class="tag-filter-btn transform rotate-[-1.5deg] translate-y-1 px-3.5 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="animation" onclick="filterProjects('animation', this)" type="button">
+      ANIMATION
+    </button>
+<!-- CREATIVE CODING -->
+<button class="tag-filter-btn transform rotate-[2deg] -translate-y-1 px-3 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="creative-coding" onclick="filterProjects('creative-coding', this)" type="button">
+      CREATIVE CODING
+    </button>
+<!-- GAME DESIGN -->
+<button class="tag-filter-btn transform rotate-[-1deg] translate-y-0.5 px-3 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="game-design" onclick="filterProjects('game-design', this)" type="button">
+      GAME DESIGN
+    </button>
+<!-- VIRTUAL REALITY/XR -->
+<button class="tag-filter-btn transform rotate-[1.5deg] -translate-y-1.5 px-3.5 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="virtual-reality-xr" onclick="filterProjects('virtual-reality-xr', this)" type="button">
+      VIRTUAL REALITY/XR
+    </button>
+<!-- HUMAN-COMPUTER INTERACTION -->
+<button class="tag-filter-btn transform rotate-[-2deg] translate-y-1 px-3 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="human-computer-interaction" onclick="filterProjects('human-computer-interaction', this)" type="button">
+      HUMAN-COMPUTER INTERACTION
+    </button>
+<!-- extra unit -->
+<!-- <button class="tag-filter-btn transform rotate-[1deg] -translate-y-0.5 px-3 py-1.5 font-mono text-xs tracking-wider uppercase border border-neutral-300 bg-white text-[#111111] hover:border-[#0E7A4A] hover:bg-[#E8F5EE] hover:text-[#0E7A4A] transition-all select-none" data-filter="embossed-print" onclick="filterProjects('embossed-print', this)" type="button">
+      test
+    </button> -->
+</div>
+</div>
+<!-- STAGGERED EDITORIAL PROJECT GRID -->
+<div class="space-y-20 relative" id="projects-container">
+<!-- Background subtle decorative vertical weaving squiggly ribbon -->
+<!-- <div class="absolute left-1/2 -translate-x-1/2 top-10 bottom-10 w-24 pointer-events-none hidden xl:block opacity-25 overflow-hidden">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 96 1400">
+<path class="squiggle-path stroke-[#0E7A4A]" d="M 48 0 Q 80 175 48 350 T 48 700 T 48 1050 T 48 1400" data-dash="3000" stroke-dasharray="4 6" stroke-width="2"></path>
+</svg>
+</div> -->
+<!-- PROJECT 01: GRADUATION PROJECT IB IN VR -->
+<article class="project-card-item border border-black/15 p-6 md:p-10 bg-white hover:border-[#0E7A4A] transition-all duration-500 scroll-reveal relative group" data-categories="research virtual-reality-xr game-design human-computer-interaction" id="project-card-aura">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-7">
+<div class="relative overflow-hidden cursor-pointer parallax-container border border-black/10" onclick="openModal('aura')">
+<img alt="Grad Project test setup of VR environment" class="parallax-img w-90 h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" src="Dia1.jpeg"/>
+<div class="absolute top-4 left-4 bg-black text-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+                INDEX [01]
+              </div>
+<div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm border border-[#0E7A4A]/40 px-3 py-1 font-mono text-[11px] text-[#0E7A4A] font-bold">
+                YEAR: 2026
+              </div>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+<div class="space-y-4">
+<!-- Header & Tags -->
+<div class="flex flex-wrap gap-2 font-mono text-[10px]">
+<button class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold hover:bg-[#0E7A4A] hover:text-white transition-colors" onclick="filterProjects('research')" type="button">[RESEARCH]</button>
+<button class="px-2 py-0.5 bg-white text-[#5F5E5E] border border-black/15 hover:border-[#0E7A4A] hover:text-[#0E7A4A] transition-colors" onclick="filterProjects('virtual-reality-xr')" type="button">[VIRTUAL REALITY/XR]</button>
+<button class="px-2 py-0.5 bg-white text-[#5F5E5E] border border-black/15 hover:border-[#0E7A4A] hover:text-[#0E7A4A] transition-colors" onclick="filterProjects('game-design')" type="button">[GAME DESIGN]</button>
+<button class="px-2 py-0.5 bg-white text-[#5F5E5E] border border-black/15 hover:border-[#0E7A4A] hover:text-[#0E7A4A] transition-colors" onclick="filterProjects('human-computer-interaction')" type="button">[HUMAN-COMPUTER INTERACTION]</button>
+</div>
+<h3 class="font-mono text-2xl md:text-3xl font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors cursor-pointer" onclick="openModal('aura')">
+                01 / GRADUATION PROJECT: INATTENTIONAL BLINDNESS IN VIRTUAL REALITY
+              </h3>
+<p class="font-typewriter text-sm md:text-base text-[#5F5E5E] leading-relaxed">
+                My graduation project explored inattentional blindness in virtual reality. I designed a VR experience in order to study how depth affects the perception of unexpected visual stimuli. The project involved user research, prototyping, and testing to understand how users interact with VR environments and how their attention can be directed or misdirected.
+              </p>
+              
+</div>
+<!-- Monospace Metadata & Button -->
+<div class="space-y-6 pt-6 border-t border-black/10 font-mono text-xs">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="text-[#5F5E5E] block text-[10px] mb-0.5">LOCATION</span>
+<span class="font-bold text-[#111111]">Leiden University</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px] mb-0.5">BASE</span>
+<span class="font-bold text-[#111111]">UNITY3D, META QUEST</span>
+</div>
+</div>
+<div>
+<button class="w-full sm:w-auto px-5 py-2.5 bg-[#0E7A4A] text-white hover:bg-[#064E3B] font-mono text-xs tracking-wider uppercase transition-colors shadow-sm" onclick="openModal('aura')">
+                  INSPECT PROJECT [→]
+                </button>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<!-- PROJECT 02: TERRAIN GENERATOR -->
+<article class="project-card-item border border-black/15 p-6 md:p-10 bg-white hover:border-[#0E7A4A] transition-all duration-500 scroll-reveal relative group" data-categories="research creative-coding human-computer-interaction" id="project-card-terrain">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between space-y-8">
+<div class="space-y-4">
+<!-- Header & Tags -->
+<div class="flex flex-wrap gap-2 font-mono text-[10px]">
+<button class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold hover:bg-[#0E7A4A] hover:text-white transition-colors" onclick="filterProjects('creative-coding')" type="button">[CREATIVE CODING]</button>
+<button class="px-2 py-0.5 bg-white text-[#5F5E5E] border border-black/15 hover:border-[#0E7A4A] hover:text-[#0E7A4A] transition-colors" onclick="filterProjects('research')" type="button">[RESEARCH]</button>
+<button class="px-2 py-0.5 bg-white text-[#5F5E5E] border border-black/15 hover:border-[#0E7A4A] hover:text-[#0E7A4A] transition-colors" onclick="filterProjects('human-computer-interaction')" type="button">[HUMAN-COMPUTER INTERACTION]</button>
+</div>
+<h3 class="font-mono text-2xl md:text-3xl font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors cursor-pointer" onclick="openModal('terrain')">
+                02 / LIVE TERRAIN GENERATOR
+              </h3>
+<p class="font-typewriter text-sm md:text-base text-[#5F5E5E] leading-relaxed">
+                Create your own terrain in real-time using a custom-built terrain generator. This project combines hardware and software to allow users to manipulate and visualize terrain data dynamically. Made in TouchDesigner using StreamDiffusion, a camera and a set of lego blocks.
+              </p>
+</div>
+<!-- Monospace Metadata & Button -->
+<div class="space-y-6 pt-6 border-t border-black/10 font-mono text-xs">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="text-[#5F5E5E] block text-[10px] mb-0.5">TYPE</span>
+<span class="font-bold text-[#111111]">University Project</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px] mb-0.5">BASE</span>
+<span class="font-bold text-[#111111]">TouchDesigner</span>
+</div>
+</div>
+<div>
+<button class="w-full sm:w-auto px-5 py-2.5 bg-[#0E7A4A] text-white hover:bg-[#064E3B] font-mono text-xs tracking-wider uppercase transition-colors shadow-sm" onclick="openModal('terrain')">
+                  INSPECT CASE STUDY [→]
+                </button>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 order-1 lg:order-2">
+<div class="relative overflow-hidden cursor-pointer parallax-container border border-black/10" onclick="openModal('terrain')">
+<img alt="Sonic Synthesizer" class="parallax-img w-full h-80 object-cover transition-transform duration-700 group-hover:scale-[1.03]" src="legounit2.png"/>
+<div class="absolute top-4 left-4 bg-black text-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+                INDEX [02]
+              </div>
+<div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm border border-[#0E7A4A]/40 px-3 py-1 font-mono text-[11px] text-[#0E7A4A] font-bold">
+                YEAR: 2026
+              </div>
+</div>
+</div>
+</div>
+</article>
+<!-- Decorative Wavy Interstitial Squiggle -->
+<!-- <div class="w-full py-2 flex items-center justify-center opacity-70">
+<svg class="w-3/4 h-6" fill="none" viewbox="0 0 600 16">
+<path class="squiggle-path stroke-[#0E7A4A]" d="M0,8 Q20,16 40,8 T80,8 T120,8 T160,8 T200,8 T240,8 T280,8 T320,8 T360,8 T400,8 T440,8 T480,8 T520,8 T560,8 T600,8" data-dash="1000" stroke-width="1.75"></path>
+</svg>
+</div> -->
+<!-- PROJECT 03: Asopos App -->
+<article class="project-card-item border border-black/15 p-6 md:p-10 bg-white hover:border-[#0E7A4A] transition-all duration-500 scroll-reveal relative group" data-categories="ux-ui-design" id="project-card-avenir">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-7">
+<div class="relative overflow-hidden cursor-pointer parallax-container border border-black/10" onclick="openModal('avenir')">
+<img alt="Asopos App" class="parallax-img w-full h-[480px] object-cover transition-transform duration-700 group-hover:scale-[1.03]" src="asopromojpeg.jpg"/>
+<div class="absolute top-4 left-4 bg-black text-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+                INDEX [03]
+              </div>
+<div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm border border-[#0E7A4A]/40 px-3 py-1 font-mono text-[11px] text-[#0E7A4A] font-bold">
+                YEAR: 2024 - NOW
+              </div>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+<div class="space-y-4">
+<!-- Header & Tags -->
+<div class="flex flex-wrap gap-2 font-mono text-[10px]">
+<button class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold hover:bg-[#0E7A4A] hover:text-white transition-colors" onclick="filterProjects('ux-ui-design')" type="button">[UX/UI DESIGN]</button>
+</div>
+<h3 class="font-mono text-2xl md:text-3xl font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors cursor-pointer" onclick="openModal('asopos')">
+                03 / ASOPOS APP
+              </h3>
+<p class="font-typewriter text-sm md:text-base text-[#5F5E5E] leading-relaxed">
+              This year, we made our own application for my rowing association, Asopos de Vliet. This app consists of a social media channel, calendar, booking system and other functions related to the association that are essential for all members. Together with my IT-committee, we launched version 1 of this application.
+              </p>
+</div>
+<!-- Monospace Metadata & Button -->
+<div class="space-y-6 pt-6 border-t border-black/10 font-mono text-xs">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="text-[#5F5E5E] block text-[10px] mb-0.5">CLIENT</span>
+<span class="font-bold text-[#111111]">Asopos de Vliet</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px] mb-0.5">BASE</span>
+<span class="font-bold text-[#111111]">Flutter, Figma</span>
+</div>
+</div>
+<div>
+<button class="w-full sm:w-auto px-5 py-2.5 bg-[#0E7A4A] text-white hover:bg-[#064E3B] font-mono text-xs tracking-wider uppercase transition-colors shadow-sm" onclick="openModal('avenir')">
+                  INSPECT CASE STUDY [→]
+                </button>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+
+<!-- ================= SMALL PROJECT GRID ================= -->
+<div class="pt-8 border-t border-black/10 space-y-8">
+
+  <!-- Small Project Section Header -->
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <span class="font-mono text-xs text-[#0E7A4A] font-bold tracking-wider block mb-2">
+        ADDITIONAL PROJECTS // INDEX 04–09
+      </span>
+      <h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111] uppercase">
+        More Works
+      </h3>
+    </div>
+    <span class="font-mono text-[10px] text-[#5F5E5E] hidden sm:block">
+      [SELECTED EXPERIMENTS &amp; STUDIES]
+    </span>
+  </div>
+
+  <!-- Three Small Project Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- SMALL PROJECT 04 -->
+    <article class="project-card-item border border-black/15 bg-white hover:border-[#0E7A4A] transition-all duration-500 group" data-categories="human-computer-interaction creative-coding" id="project-card-04">
+
+      <div class="relative overflow-hidden cursor-pointer border-b border-black/10">
+        <img
+          src="Dia1.png"
+          alt="escape room koffer"
+          class="w-full h-52 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+
+        <div class="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
+          INDEX [04]
+        </div>
+      </div>
+
+      <div class="p-5 space-y-5">
+
+        <div class="flex flex-wrap gap-2 font-mono text-[9px]">
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">
+            [HUMAN-COMPUTER INTERACTION]
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-mono text-lg font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors uppercase">
+            04 / ESCAPE ROOM SUITCASE
+          </h4>
+
+          <p class="font-typewriter text-xs text-[#5F5E5E] leading-relaxed">
+            Together with two classmates, we created an escape room in a suitcase! 
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between font-mono text-[10px]">
+          <span class="text-[#5F5E5E]">2024</span>
+
+          <button
+            class="text-[#0E7A4A] font-bold hover:text-[#064E3B] transition-colors"
+            onclick="openModal('project4')"
+            type="button"
+          >
+            VIEW PROJECT [→]
+          </button>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- SMALL PROJECT 05 -->
+    <article class="project-card-item border border-black/15 bg-white hover:border-[#0E7A4A] transition-all duration-500 group" data-categories="creative-coding" id="project-card-05">
+
+      <div class="relative overflow-hidden cursor-pointer border-b border-black/10">
+        <img
+          src="markov1.jpg"
+          alt="Project 05"
+          class="w-full h-52 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+
+        <div class="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
+          INDEX [05]
+        </div>
+      </div>
+
+      <div class="p-5 space-y-5">
+
+        <div class="flex flex-wrap gap-2 font-mono text-[9px]">
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">
+            [CREATIVE CODING]
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-mono text-lg font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors uppercase">
+            05 / ONOMATOPOEIC POEM GENERATOR
+          </h4>
+
+          <p class="font-typewriter text-xs text-[#5F5E5E] leading-relaxed">
+            A creative coding project that generates onomatopoeic poems using Markov chains and a custom dictionary of sound words.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between font-mono text-[10px]">
+          <span class="text-[#5F5E5E]">2025</span>
+
+          <button
+            class="text-[#0E7A4A] font-bold hover:text-[#064E3B] transition-colors"
+            onclick="openModal('project5')"
+            type="button"
+          >
+            VIEW PROJECT [→]
+          </button>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- SMALL PROJECT 06 -->
+    <article class="project-card-item border border-black/15 bg-white hover:border-[#0E7A4A] transition-all duration-500 group" data-categories="human-computer-interaction" id="project-card-06">
+
+      <div class="relative overflow-hidden cursor-pointer border-b border-black/10">
+        <img
+          src="wtf.png"
+          alt="Project 06"
+          class="w-full h-52 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+
+        <div class="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
+          INDEX [06]
+        </div>
+      </div>
+
+      <div class="p-5 space-y-5">
+
+        <div class="flex flex-wrap gap-2 font-mono text-[9px]">
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">
+            [HUMAN-COMPUTER INTERACTION]
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-mono text-lg font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors uppercase">
+            06 / STUDY SPOT FINDER
+          </h4>
+
+          <p class="font-typewriter text-xs text-[#5F5E5E] leading-relaxed">
+            A web application that helps students find suitable study spots on the BioScience Park based on their preferences and location.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between font-mono text-[10px]">
+          <span class="text-[#5F5E5E]">2022</span>
+
+          <button
+            class="text-[#0E7A4A] font-bold hover:text-[#064E3B] transition-colors"
+            onclick="openModal('project6')"
+            type="button"
+          >
+            VIEW PROJECT [→]
+          </button>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Second Row of Small Project Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+
+    <!-- SMALL PROJECT 07 -->
+    <article class="project-card-item border border-black/15 bg-white hover:border-[#0E7A4A] transition-all duration-500 group" data-categories="research virtual-reality-xr game-design 3d-modeling" id="project-card-07">
+      <div class="relative overflow-hidden cursor-pointer border-b border-black/10">
+        <img src="rowing2.png" alt="Project 07" class="w-full h-52 object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        <div class="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
+          INDEX [07]
+        </div>
+      </div>
+      <div class="p-5 space-y-5">
+        <div class="flex flex-wrap gap-2 font-mono text-[9px]">
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[RESEARCH]</span>
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[VIRTUAL REALITY/XR]</span>
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[GAME DESIGN]</span>
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[3D MODELING]</span>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-mono text-lg font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors uppercase">07 / VIRTUAL REALITY ROWING</h4>
+          <p class="font-typewriter text-xs text-[#5F5E5E] leading-relaxed">My Bachelor's Thesis on rowing technique improvement in virtual reality.</p>
+        </div>
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between font-mono text-[10px]">
+          <span class="text-[#5F5E5E]">2021</span>
+          <button class="text-[#0E7A4A] font-bold hover:text-[#064E3B] transition-colors" onclick="openModal('project7')" type="button">VIEW PROJECT [→]</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- SMALL PROJECT 08 -->
+    <article class="project-card-item border border-black/15 bg-white hover:border-[#0E7A4A] transition-all duration-500 group" data-categories="animation 3d-modeling game-design" id="project-card-08">
+      <div class="relative overflow-hidden cursor-pointer border-b border-black/10">
+        <img src="game.png" alt="Project 08" class="w-full h-52 object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        <div class="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
+          INDEX [08]
+        </div>
+      </div>
+      <div class="p-5 space-y-5">
+        <div class="flex flex-wrap gap-2 font-mono text-[9px]">
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[ANIMATION]</span>
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[3D MODELING]</span>
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[GAME DESIGN]</span>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-mono text-lg font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors uppercase">08 / GAME: INTO THE WOODS</h4>
+          <p class="font-typewriter text-xs text-[#5F5E5E] leading-relaxed">A 3D game design project exploring interactive storytelling mechanics.</p>
+        </div>
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between font-mono text-[10px]">
+          <span class="text-[#5F5E5E]">2020</span>
+          <button class="text-[#0E7A4A] font-bold hover:text-[#064E3B] transition-colors" onclick="openModal('project8')" type="button">VIEW PROJECT [→]</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- SMALL PROJECT 09 -->
+    <article class="project-card-item border border-black/15 bg-white hover:border-[#0E7A4A] transition-all duration-500 group" data-categories="3d-modeling animation" id="project-card-09">
+      <div class="relative overflow-hidden cursor-pointer border-b border-black/10">
+        <img src="fiod.png" alt="Project 09" class="w-full h-52 object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        <div class="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
+          INDEX [09]
+        </div>
+      </div>
+      <div class="p-5 space-y-5">
+        <div class="flex flex-wrap gap-2 font-mono text-[9px]">
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[3D MODELING]</span>
+          <span class="px-2 py-0.5 bg-[#E8F5EE] text-[#0E7A4A] border border-[#0E7A4A]/40 font-bold">[ANIMATION]</span>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-mono text-lg font-bold text-[#111111] group-hover:text-[#0E7A4A] transition-colors uppercase">09 / SECURITY SYSTEM SHOWCASE</h4>
+          <p class="font-typewriter text-xs text-[#5F5E5E] leading-relaxed">Freelance animation work of an electronic security system for a client.</p>
+        </div>
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between font-mono text-[10px]">
+          <span class="text-[#5F5E5E]">2020</span>
+          <button class="text-[#0E7A4A] font-bold hover:text-[#064E3B] transition-colors" onclick="openModal('project9')" type="button">VIEW PROJECT [→]</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+<!-- MANIFESTO SECTION -->
+<section class="border-t border-black/15 pt-16 space-y-10 relative scroll-reveal" id="manifesto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<div class="lg:col-span-4 space-y-3">
+<span class="font-mono text-xs text-[#0E7A4A] font-bold tracking-wider block">[MY APPROACH]</span>
+<div class="relative">
+<h2 class="font-mono text-2xl md:text-3xl font-bold text-[#111111] uppercase leading-snug">
+            WHAT I DO
+          </h2>
+<!-- Squiggly underline for Manifesto in emerald -->
+<svg class="w-5/6 h-5 mt-2 overflow-visible" fill="none" viewbox="0 0 350 16">
+<path class="squiggle-path stroke-[#0E7A4A]" d="M 0 8 Q 20 0, 40 8 T 80 8 T 120 8 T 160 8 T 200 8 T 240 8 T 280 8 T 320 8 T 350 8" data-dash="700" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="lg:col-span-8 space-y-6 text-sm md:text-base text-[#333333] font-typewriter leading-relaxed">
+<p>
+I love exploring what technology can make us see, feel, and experience. I’m fascinated by immersive worlds, playful interactions, and the strange ways technology can change our perception of reality.        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 font-mono text-xs text-[#5F5E5E]">
+<div class="border-l-2 border-[#0E7A4A] pl-4 space-y-1 scroll-reveal delay-100">
+<span class="font-bold text-[#111111] block uppercase">01 / VIRTUAL REALITY</span>
+<p>I have many years of experience working with virtual reality technologies: both from the developer side with my university/graduation projects, and as a user during my work at a VR arcade. Because of this, I have extensive knowledge of how people interact with immersive environments. I think XR has a lot of potential for many applications and am excited about its future possibilities.</p>
+</div>
+<div class="border-l-2 border-[#0E7A4A] pl-4 space-y-1 scroll-reveal delay-200">
+<span class="font-bold text-[#111111] block uppercase">02 / THE HUMAN FACTOR</span>
+<p>I’m especially interested in the human factor of technology: how people perceive, understand, interact with, and emotionally respond to the things we design. In order to do this, I think it is important to have a deep understanding of how users interact with physical interfaces.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Hand-drawn procedural weave squiggle below manifesto -->
+<!-- <div class="w-full pt-8 pb-2 overflow-hidden flex justify-center">
+<svg class="w-full h-8 max-w-5xl" fill="none" preserveaspectratio="none" viewbox="0 0 900 24">
+<path class="squiggle-path stroke-[#0E7A4A]" d="M 0 12 Q 50 24 100 12 T 200 12 T 300 12 T 400 12 T 500 12 T 600 12 T 700 12 T 800 12 T 900 12" data-dash="1500" stroke-width="2"></path>
+</svg>
+</div> -->
+</section>
+<!-- CONTACT / COMMISSION INQUIRY SECTION (Elevated vibrant green background tint & CTA) -->
+<section class="pt-6 relative scroll-reveal" id="contact">
+<div class="bg-[#E8F5EE]/70 border border-[#0E7A4A]/40 p-8 md:p-14 space-y-8 relative overflow-hidden">
+<!-- Ambient corner decorative squiggly accent -->
+<div class="absolute -right-10 -top-10 w-48 h-48 opacity-25 pointer-events-none">
+<svg class="w-full h-full" fill="none" viewbox="0 0 200 200">
+<path class="squiggle-path stroke-[#0E7A4A]" d="M 10 100 Q 50 20 100 100 T 190 100 M 10 120 Q 50 40 100 120 T 190 120 M 10 140 Q 50 60 100 140 T 190 140" data-dash="1200" stroke-width="2.5"></path>
+</svg>
+</div>
+<div class="max-w-3xl space-y-5 relative z-10">
+<div class="inline-block px-3 py-1 bg-white border border-[#0E7A4A]/40 font-mono text-xs text-[#0E7A4A] font-bold">
+          CONTACT // COMMISSION INQUIRY
+        </div>
+<h2 class="font-mono text-3xl md:text-5xl font-bold text-[#111111] leading-tight uppercase">
+          Have an idea in mind?
+        </h2>
+<p class="font-typewriter text-base md:text-lg text-[#5F5E5E] leading-relaxed">
+          Open to any creative role.
+        </p>
+</div>
+<!-- Sharp Rectangular CTA Buttons with bold emerald green primary -->
+<div class="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs relative z-10">
+<a class="px-6 py-4 bg-[#0E7A4A] text-white hover:bg-[#064E3B] font-bold uppercase tracking-wider transition-colors border border-[#0E7A4A] shadow-sm" href="mailto:annefie@live.nl">
+          [GET IN TOUCH]
+        </a>
+         <a class="px-6 py-4 bg-[#0E7A4A] text-white hover:bg-[#064E3B] font-bold uppercase tracking-wider transition-colors border border-[#0E7A4A] shadow-sm" href="https://www.linkedin.com/in/annefie-tuinstra-514a50194/" target="_blank" rel="noopener noreferrer">
+    [LINKEDIN]
+  </a>
+
+</div>
+<!-- Bottom Verification Specs -->
+<div class="pt-8 border-t border-black/10 flex flex-wrap gap-8 font-mono text-xs text-[#5F5E5E] relative z-10">
+<span>annefie@live.nl</span>
+<span>+316 365 45 351</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="border-t border-black/15 bg-[#FBFBFA] py-12 px-6 md:px-10 mt-20 relative">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 font-mono text-xs text-[#5F5E5E]">
+<div>
+      © 2026 Annefie Tuinstra. ALL RIGHTS RESERVED.
+    </div>
+<div class="flex items-center gap-6">
+<span>COORDINATES: 47.3769° N, 8.5417° E</span>
+<span>•</span>
+<span id="footer-time">SYSTEM CLOCK: UTC+1</span>
+</div>
+</div>
+</footer>
+<!-- ================= INTERACTIVE MODAL DIALOGS ================= -->
+<!-- MODAL 1: AURA -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-aura" onclick="handleBackdropClick(event, 'aura')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[CASE STUDY 01]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">Graduation Project: Researching Inattentional Blindness at different depth levels in Virtual Reality</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('aura')">
+        [× CLOSE]
+      </button>
+</div>
+<img src="Dia1.jpeg" alt="VR testing setting for IB research" class="w-full h-80 object-cover border border-black/10"/>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-black/10 font-mono text-xs">
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">TYPE OF PROJECT</span>
+<span class="font-bold">University Research</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">ROLE</span>
+<span class="font-bold">Main researcher</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">LOCATION</span>
+<span class="font-bold">Leiden University</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">REQUIREMENTS</span>
+<span class="font-bold">Unity 3D, Meta Quest</span>
+</div>
+</div>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<h4 class="font-mono font-bold text-sm text-[#111111] uppercase">Graduation Project: Researching "inattentional blindness" in different depth layers within VR</h4>
+<p>
+        Did you ever notice that you can be so focused on one thing that you completely miss something else happening right in front of you? This is called inattentional blindness (IB) and is a well-studied topic within cognitive psychology, mostly famous because of a "attention test" video involving a gorilla walking through a basketball game. In this project, I explored how depth layers within virtual reality can affect inattentional blindness. I designed a VR experience where participants had to focus on a primary task while unexpected events occurred in different depth layers of the environment. The goal was to understand how depth perception influences attention and awareness in immersive virtual settings. This project also combined my interests in virtual reality, game design and human-computer interaction.
+      </p>
+<p>
+        The project involved creating an immersive game in VR similar to the gorilla experiment, where participants had to play a music-rhythm game while unexpected events occurred in the background. I conducted user testing with multiple participants, collecting data on their ability to notice these events and analyzing the results to draw conclusions about inattentional blindness in VR.
+      </p>
+<p>
+      Making this immersive experience meant making (game) design choices in order to maximize the effect of attention and depth perception. I had to consider factors such as the placement of objects in the environment, the timing of unexpected events, and the visual cues that could influence participants' attention. Additionally, this project required me to have extensive knowledge of cognitive psychology and the mechanisms of inattentional blindness. The findings from this research could have implications for VR design, user experience, and our understanding of human perception in virtual environments. Practical applications include improving VR training simulations, enhancing user interfaces, and designing more effective virtual experiences that account for the limitations of human attention.
+      </p>
+<p>
+      <a class="inline-block mt-2 font-mono text-sm font-bold text-[#0E7A4A] underline underline-offset-4 hover:text-[#064E3B]" href="https://theses.liacs.nl/pdf/2025-2026-TuinstraAWAnnefie.pdf" rel="noopener noreferrer" target="_blank">Read the full research paper</a>
+      </p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('aura')">
+        DISMISS [ESC]
+      </button>
+</div>
+</div>
+</div>
+<!-- MODAL 2: Terrain generator -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-terrain" onclick="handleBackdropClick(event, 'terrain')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[CASE STUDY 02]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">TERRAIN GENERATOR</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('terrain')">
+        [× CLOSE]
+      </button>
+</div>
+<img alt="Lego to terrain example" class="w-full h-80 object-cover border border-black/10" src="legounit.jpg"/>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-black/10 font-mono text-xs">
+<div>
+  <span class="text-[#5F5E5E] block text-[10px]">TYPE</span>
+<span class="font-bold">University project</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">COURSE</span>
+<span class="font-bold">Computational Creativity</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">YEAR</span>
+<span class="font-bold">2023</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">REQUIREMENTS</span>
+<span class="font-bold">Camera, Lego, StreamDiffusion, TouchDesigner</span>
+</div>
+</div>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<h4 class="font-mono font-bold text-sm text-[#111111] uppercase">Embodied AI &amp; Tactile Resistance</h4>
+<p>
+  This project explores the way in which we can work together with generative AI to create a creative output. The project uses a camera to capture a Lego structure, which is then processed through a generative AI model (StreamDiffusion) to create a terrain map. The terrain map is then visualized in TouchDesigner, allowing for real-time interaction and manipulation of the generated terrain. The project aims to explore the potential of AI as a creative collaborator, rather than just a tool, and to investigate how generative AI can add to the creative process.
+</p>
+<p>
+The inspiration for this project is the TopoBox, an augmented reality sandbox. We wanted to create an interactive experience similar to the TopoBox, but with a focus on the creative potential of generative AI. What happens is: You give an input (you add lego blocks to the sandbox), the AI generates a terrain map based on that input, and then you can interact with the generated terrain in real-time. This makes AI a creative collaborator.
+      </p>
+<p>
+            <a class="inline-block mt-2 font-mono text-sm font-bold text-[#0E7A4A] underline underline-offset-4 hover:text-[#064E3B]" href="https://drive.google.com/file/d/1BF2_X-8dDkM82rfRkrm2h2MdfkQiJErs/view" rel="noopener noreferrer" target="_blank">Read the full research paper</a>
+            </p>
+
+
+
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('terrain')">
+        DISMISS [ESC]
+      </button>
+</div>
+</div>
+</div>
+
+
+
+
+<!-- MODAL 3: Asopos App -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-avenir" onclick="handleBackdropClick(event, 'avenir')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[CASE STUDY 03]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">ASOPOS APP V1</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('avenir')">
+        [× CLOSE]
+      </button>
+</div>
+<img alt="Avenir Architecture High Res" class="w-full h-[480px] object-cover border border-black/10" src="asopromojpeg.jpg"/>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-black/10 font-mono text-xs">
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">CLIENT</span>
+<span class="font-bold">Algemene Leidse Studenten Roeivereniging Asopos de Vliet</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">ROLE</span>
+<span class="font-bold">UX/UI Design Lead</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">YEAR</span>
+<span class="font-bold">2024 - now</span>
+</div>
+<div>
+<span class="text-[#5F5E5E] block text-[10px]">RESOURCES</span>
+<span class="font-bold">Figma, Flutter</span>
+</div>
+</div>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<h4 class="font-mono font-bold text-sm text-[#111111] uppercase">Asopos association app development</h4>
+<p>
+        Together with my team at my rowing association Asopos de Vliet, I designed and developed a mobile application for all members of our rowing association. The app provides a platform for members to stay updated on events, communicate with each other, and access important information related to the association. The project involved user research, wireframing, prototyping, and iterative testing to ensure a user-friendly experience.
+      </p>
+<p>
+        I was responsible for the overall UX/UI design of the app, ensuring that it met the needs of our members and provided a seamless experience. The new app logo is also designed by me, and is in the process of becoming a new logo for our association. The app was built using Flutter, allowing for cross-platform compatibility on both iOS and Android devices. The development process also included integrating features such as event calendars, push notifications, boat reservation and member profiles. The app has been well-received by our members and has improved communication and engagement within the association.
+      </p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('avenir')">
+        DISMISS [ESC]
+      </button>
+</div>
+</div>
+</div>
+<!-- MODAL 4: Project 04 -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-project4" onclick="handleBackdropClick(event, 'project4')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[PROJECT 04]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">PROJECT TITLE</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('project4')" type="button">[× CLOSE]</button>
+</div>
+<img src="project4.jpg" alt="Project 04" class="w-full h-80 object-cover border border-black/10"/>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<p>A closer look at this UX/UI design project, including the process, decisions, and final outcome.</p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('project4')" type="button">DISMISS [ESC]</button>
+</div>
+</div>
+</div>
+<!-- MODAL 5: Project 05 -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-project5" onclick="handleBackdropClick(event, 'project5')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[PROJECT 05]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">PROJECT TITLE</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('project5')" type="button">[× CLOSE]</button>
+</div>
+<img src="project5.jpg" alt="Project 05" class="w-full h-80 object-cover border border-black/10"/>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<p>A closer look at this creative coding project, including the process, experiments, and final outcome.</p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('project5')" type="button">DISMISS [ESC]</button>
+</div>
+</div>
+</div>
+<!-- MODAL 6: Project 06 -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-project6" onclick="handleBackdropClick(event, 'project6')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[PROJECT 06]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">PROJECT TITLE</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('project6')" type="button">[× CLOSE]</button>
+</div>
+<img src="project6.jpg" alt="Project 06" class="w-full h-80 object-cover border border-black/10"/>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<p>A closer look at this 3D modeling project, including the process, experiments, and final outcome.</p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('project6')" type="button">DISMISS [ESC]</button>
+</div>
+</div>
+</div>
+<!-- MODAL 7: Project 07 -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-project7" onclick="handleBackdropClick(event, 'project7')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[PROJECT 07]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">PROJECT TITLE</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('project7')" type="button">[× CLOSE]</button>
+</div>
+<img src="project7.jpg" alt="Project 07" class="w-full h-80 object-cover border border-black/10"/>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<p>A closer look at this research project, including the process, experiments, and final outcome.</p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('project7')" type="button">DISMISS [ESC]</button>
+</div>
+</div>
+</div>
+<!-- MODAL 8: Project 08 -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-project8" onclick="handleBackdropClick(event, 'project8')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[PROJECT 08]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">PROJECT TITLE</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('project8')" type="button">[× CLOSE]</button>
+</div>
+<img src="project8.jpg" alt="Project 08" class="w-full h-80 object-cover border border-black/10"/>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<p>A closer look at this animation project, including the process, experiments, and final outcome.</p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('project8')" type="button">DISMISS [ESC]</button>
+</div>
+</div>
+</div>
+<!-- MODAL 9: Project 09 -->
+<div class="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8" id="modal-project9" onclick="handleBackdropClick(event, 'project9')">
+<div class="bg-white border-2 border-[#0E7A4A] p-6 md:p-10 max-w-3xl w-full mx-auto max-h-[90vh] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-black/10 pb-4">
+<div>
+<span class="font-mono text-xs text-[#0E7A4A] font-bold">[PROJECT 09]</span>
+<h3 class="font-mono text-xl md:text-2xl font-bold text-[#111111]">PROJECT TITLE</h3>
+</div>
+<button class="font-mono text-xs font-bold px-3 py-1.5 bg-black text-white hover:bg-[#0E7A4A] transition-colors" onclick="closeModal('project9')" type="button">[× CLOSE]</button>
+</div>
+<img src="project9.jpg" alt="Project 09" class="w-full h-80 object-cover border border-black/10"/>
+<div class="space-y-4 font-typewriter text-sm text-[#333333] leading-relaxed">
+<p>A closer look at this UX/UI design project, including the process, decisions, and final outcome.</p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-5 py-2.5 bg-[#0E7A4A] text-white font-mono text-xs tracking-wider uppercase hover:bg-[#064E3B] transition-colors" onclick="closeModal('project9')" type="button">DISMISS [ESC]</button>
+</div>
+</div>
+</div>
+<!-- JAVASCRIPT LOGIC -->
+</body></html>
