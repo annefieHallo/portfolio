@@ -157,6 +157,118 @@ tailwind.config = {
     });
   }
 
+  // Page-wide dot field with a single pastel hover accent
+  const dotCanvas = document.createElement('canvas');
+  dotCanvas.id = 'page-dots';
+  dotCanvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(dotCanvas);
+
+  const dotContext = dotCanvas.getContext('2d');
+  const dotSpacing = 18;
+  const dotInfluenceRadius = 40;
+  const dotColors = ['#7bf2ca', '#82d2e2', '#91a4e1', '#cd8ff6'];
+  const dotHoverProgress = new Map();
+  let pointerPosition = null;
+  let canvasScale = 1;
+  let dotAnimationFrame = null;
+
+  function scheduleDotRender() {
+    if (dotAnimationFrame === null) {
+      dotAnimationFrame = requestAnimationFrame(() => {
+        dotAnimationFrame = null;
+        drawPageDots();
+      });
+    }
+  }
+
+  function resizeDotCanvas() {
+    canvasScale = Math.min(window.devicePixelRatio || 1, 2);
+    dotCanvas.width = Math.round(window.innerWidth * canvasScale);
+    dotCanvas.height = Math.round(window.innerHeight * canvasScale);
+    dotContext.setTransform(canvasScale, 0, 0, canvasScale, 0, 0);
+    scheduleDotRender();
+  }
+
+  function drawPageDots() {
+    const columns = Math.ceil(window.innerWidth / dotSpacing);
+    const rows = Math.ceil(window.innerHeight / dotSpacing);
+    for (const dot of dotHoverProgress.values()) dot.target = 0;
+
+    if (pointerPosition) {
+      const firstColumn = Math.max(0, Math.floor((pointerPosition.x - dotInfluenceRadius - dotSpacing / 2) / dotSpacing));
+      const lastColumn = Math.min(columns, Math.ceil((pointerPosition.x + dotInfluenceRadius - dotSpacing / 2) / dotSpacing));
+      const firstRow = Math.max(0, Math.floor((pointerPosition.y - dotInfluenceRadius - dotSpacing / 2) / dotSpacing));
+      const lastRow = Math.min(rows, Math.ceil((pointerPosition.y + dotInfluenceRadius - dotSpacing / 2) / dotSpacing));
+
+      for (let row = firstRow; row <= lastRow; row++) {
+        for (let column = firstColumn; column <= lastColumn; column++) {
+          const x = column * dotSpacing + dotSpacing / 2;
+          const y = row * dotSpacing + dotSpacing / 2;
+          const distance = Math.hypot(pointerPosition.x - x, pointerPosition.y - y);
+          const key = `${row}:${column}`;
+          if (distance <= dotInfluenceRadius) {
+            const dot = dotHoverProgress.get(key) || {
+              x,
+              y,
+              row,
+              column,
+              progress: 0,
+              color: dotColors[(column + row) % dotColors.length]
+            };
+            dot.target = 1 - distance / dotInfluenceRadius;
+            dotHoverProgress.set(key, dot);
+          }
+        }
+      }
+    }
+
+    let isAnimating = false;
+    for (const [key, dot] of dotHoverProgress) {
+      const target = dot.target || 0;
+      dot.progress += (target - dot.progress) * 0.2;
+      if (Math.abs(target - dot.progress) < 0.01) dot.progress = target;
+      if (target === 0 && dot.progress === 0) {
+        dotHoverProgress.delete(key);
+      } else if (dot.progress !== target) {
+        isAnimating = true;
+      }
+    }
+
+    dotContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (let row = 0; row <= rows; row++) {
+      for (let column = 0; column <= columns; column++) {
+        const x = column * dotSpacing + dotSpacing / 2;
+        const y = row * dotSpacing + dotSpacing / 2;
+        dotContext.beginPath();
+        dotContext.arc(x, y, 1.2, 0, Math.PI * 2);
+        dotContext.fillStyle = 'rgba(95, 94, 94, 0.2)';
+        dotContext.fill();
+      }
+    }
+
+    for (const dot of dotHoverProgress.values()) {
+      dotContext.beginPath();
+      dotContext.arc(dot.x, dot.y, 1.5 + 3.5 * dot.progress, 0, Math.PI * 2);
+      dotContext.globalAlpha = dot.progress;
+      dotContext.fillStyle = dot.color;
+      dotContext.fill();
+    }
+    dotContext.globalAlpha = 1;
+
+    if (isAnimating) scheduleDotRender();
+  }
+
+  window.addEventListener('resize', resizeDotCanvas);
+  document.addEventListener('pointermove', (event) => {
+    pointerPosition = { x: event.clientX, y: event.clientY };
+    scheduleDotRender();
+  }, { passive: true });
+  window.addEventListener('blur', () => {
+    pointerPosition = null;
+    scheduleDotRender();
+  });
+  resizeDotCanvas();
+
   // 4. Modal Control Functions
   function openModal(id) {
     const modal = document.getElementById('modal-' + id);
