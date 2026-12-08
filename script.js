@@ -269,7 +269,21 @@ tailwind.config = {
   });
   resizeDotCanvas();
 
-  // Venn diagram hover interactions are temporarily disabled.
+  const vennDiagram = document.querySelector('#manifesto .venn-diagram');
+  if (vennDiagram) {
+    const vennLayout = vennDiagram.closest('.venn-layout');
+    vennDiagram.querySelectorAll('.venn-circle').forEach((circle) => {
+      circle.addEventListener('pointerenter', () => {
+        const activeCircle = circle.classList.contains('venn-circle-vr') ? 'vr' : 'human';
+        vennDiagram.dataset.activeCircle = activeCircle;
+        if (vennLayout) vennLayout.dataset.activeCircle = activeCircle;
+      });
+    });
+    vennDiagram.addEventListener('pointerleave', () => {
+      delete vennDiagram.dataset.activeCircle;
+      if (vennLayout) delete vennLayout.dataset.activeCircle;
+    });
+  }
 
   // 4. Modal Control Functions
   function openModal(id) {

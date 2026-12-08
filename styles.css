@@ -99,7 +99,31 @@
     }
 
     #manifesto .venn-circle {
-      cursor: default;
-      transition: none;
-      transform: none;
+      cursor: pointer;
+      transition: fill 180ms ease, fill-opacity 180ms ease, stroke 180ms ease, stroke-opacity 180ms ease, stroke-width 180ms ease, transform 180ms ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #manifesto .venn-diagram[data-active-circle="vr"] .venn-circle-vr {
+      fill: #B8E5C8;
+      fill-opacity: 1;
+      stroke: #0E7A4A;
+      stroke-opacity: 1;
+      stroke-width: 2.5;
+      transform: scale(1.08);
+    }
+    #manifesto .venn-diagram[data-active-circle="human"] .venn-circle-human {
+      fill: #F1B8C6;
+      fill-opacity: 1;
+      stroke: #C96983;
+      stroke-opacity: 1;
+      stroke-width: 2.5;
+      transform: scale(1.08);
+    }
+    #manifesto .venn-diagram[data-active-circle="vr"] .venn-circle-human,
+    #manifesto .venn-diagram[data-active-circle="human"] .venn-circle-vr {
+      fill: #D1D5DB;
+      fill-opacity: 1;
+      stroke: #9CA3AF;
+      stroke-opacity: 1;
     }
