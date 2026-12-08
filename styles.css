@@ -97,3 +97,9 @@
       position: relative;
       z-index: 1;
     }
+
+    #manifesto .venn-circle {
+      cursor: default;
+      transition: none;
+      transform: none;
+    }

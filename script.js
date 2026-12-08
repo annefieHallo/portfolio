@@ -269,6 +269,8 @@ tailwind.config = {
   });
   resizeDotCanvas();
 
+  // Venn diagram hover interactions are temporarily disabled.
+
   // 4. Modal Control Functions
   function openModal(id) {
     const modal = document.getElementById('modal-' + id);
