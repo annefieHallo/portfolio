@@ -114,9 +114,9 @@
       outline-offset: 0;
     }
     #manifesto .venn-diagram[data-active-circle="intersection"] .venn-intersection {
-      fill: #9FCFBE;
+      fill: #8ce8c8;
       fill-opacity: 1;
-      stroke: #438577;
+      stroke: #38baa9;
       stroke-width: 1.5;
     }
     #manifesto .venn-intersection-card {
@@ -140,6 +140,11 @@
     #manifesto .venn-text-block {
       position: relative;
       transition: color 180ms ease, transform 180ms ease;
+    }
+    @media (min-width: 768px) {
+      #manifesto .venn-text-block {
+        top: -16px;
+      }
     }
     #manifesto .venn-layout[data-active-circle="vr"] .venn-text-vr,
     #manifesto .venn-layout[data-active-circle="human"] .venn-text-human {
