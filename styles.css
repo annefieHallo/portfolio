@@ -104,6 +104,49 @@
       transform-box: fill-box;
       transform-origin: center;
     }
+    #manifesto .venn-intersection {
+      cursor: pointer;
+      pointer-events: fill;
+      transition: fill 180ms ease, fill-opacity 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+    }
+    #manifesto .venn-intersection:focus {
+      outline: none !important;
+      outline-offset: 0;
+    }
+    #manifesto .venn-diagram[data-active-circle="intersection"] .venn-intersection {
+      fill: #9FCFBE;
+      fill-opacity: 1;
+      stroke: #438577;
+      stroke-width: 1.5;
+    }
+    #manifesto .venn-intersection-card {
+      width: 100%;
+      max-width: 240px;
+      padding: 0.75rem;
+      border: 1px solid #D9DADC;
+      background: #FFFFFF;
+      color: #333333;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+    }
+    #manifesto .venn-diagram[data-active-circle="intersection"] .venn-intersection-card {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+    }
+    #manifesto .venn-text-block {
+      position: relative;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+    #manifesto .venn-layout[data-active-circle="vr"] .venn-text-vr,
+    #manifesto .venn-layout[data-active-circle="human"] .venn-text-human {
+      color: #111111;
+      transform: scale(1.05);
+      z-index: 1;
+    }
     #manifesto .venn-diagram[data-active-circle="vr"] .venn-circle-vr {
       fill: #B8E5C8;
       fill-opacity: 1;
@@ -113,9 +156,9 @@
       transform: scale(1.08);
     }
     #manifesto .venn-diagram[data-active-circle="human"] .venn-circle-human {
-      fill: #F1B8C6;
+      fill: #AFCBEA;
       fill-opacity: 1;
-      stroke: #C96983;
+      stroke: #477BAF;
       stroke-opacity: 1;
       stroke-width: 2.5;
       transform: scale(1.08);

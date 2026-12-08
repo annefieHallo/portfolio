@@ -272,16 +272,39 @@ tailwind.config = {
   const vennDiagram = document.querySelector('#manifesto .venn-diagram');
   if (vennDiagram) {
     const vennLayout = vennDiagram.closest('.venn-layout');
+    const setActiveCircle = (activeCircle) => {
+      vennDiagram.dataset.activeCircle = activeCircle;
+      if (vennLayout) vennLayout.dataset.activeCircle = activeCircle;
+    };
+    const clearActiveCircle = () => {
+      delete vennDiagram.dataset.activeCircle;
+      if (vennLayout) delete vennLayout.dataset.activeCircle;
+    };
+    const handleShapeLeave = (event) => {
+      const nextTarget = event.relatedTarget;
+      if (nextTarget && nextTarget.closest?.('.venn-circle, .venn-intersection')) return;
+      if (intersection && intersection.matches(':focus')) return;
+      clearActiveCircle();
+    };
+
     vennDiagram.querySelectorAll('.venn-circle').forEach((circle) => {
       circle.addEventListener('pointerenter', () => {
         const activeCircle = circle.classList.contains('venn-circle-vr') ? 'vr' : 'human';
-        vennDiagram.dataset.activeCircle = activeCircle;
-        if (vennLayout) vennLayout.dataset.activeCircle = activeCircle;
+        setActiveCircle(activeCircle);
       });
+      circle.addEventListener('pointerleave', handleShapeLeave);
     });
+    const intersection = vennDiagram.querySelector('.venn-intersection');
+    if (intersection) {
+      intersection.addEventListener('pointerenter', () => setActiveCircle('intersection'));
+      intersection.addEventListener('pointerleave', handleShapeLeave);
+      intersection.addEventListener('focus', () => setActiveCircle('intersection'));
+      intersection.addEventListener('blur', () => {
+        if (!vennDiagram.matches(':hover')) clearActiveCircle();
+      });
+    }
     vennDiagram.addEventListener('pointerleave', () => {
-      delete vennDiagram.dataset.activeCircle;
-      if (vennLayout) delete vennLayout.dataset.activeCircle;
+      if (!intersection || !intersection.matches(':focus')) clearActiveCircle();
     });
   }
 
